@@ -1,0 +1,657 @@
+/* =====================================
+   1. GENEL AYARLAR
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ff8eae;
+    --light-pink: #ffe4ec;
+    --soft-pink: #fff1f5;
+    --dark-pink: #e96b91;
+    --white: #ffffff;
+    --text: #72515e;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #fff0f5,
+        #ffe3ec,
+        #fff7fa
+    );
+
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+
+/* =====================================
+   2. ARKA PLAN KALPLERİ
+===================================== */
+
+.hearts-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    color: rgba(255, 142, 174, 0.4);
+    animation: floatHeart linear infinite;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* =====================================
+   3. ANA ALAN
+===================================== */
+
+.main-container {
+    position: relative;
+    z-index: 1;
+
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px 15px;
+}
+
+
+/* =====================================
+   4. SAYFA GÖSTERGESİ
+===================================== */
+
+.page-indicator {
+    position: absolute;
+    top: 25px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    color: #d88ca3;
+}
+
+.indicator-line {
+    width: 55px;
+    height: 2px;
+    background: #f4b5c8;
+    border-radius: 10px;
+}
+
+
+/* =====================================
+   5. SAYFALAR
+===================================== */
+
+.page {
+    display: none;
+
+    width: 100%;
+    max-width: 450px;
+
+    background: rgba(255, 255, 255, 0.78);
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+
+    border-radius: 28px;
+
+    padding: 45px 25px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 50px rgba(207, 119, 150, 0.12);
+
+    backdrop-filter: blur(12px);
+}
+
+.page.active {
+    display: block;
+    animation: pageEnter 0.7s ease;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =====================================
+   6. SAYFA İÇERİĞİ
+===================================== */
+
+.content {
+    width: 100%;
+}
+
+.cute-icon {
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--soft-pink);
+
+    border-radius: 50%;
+
+    color: var(--dark-pink);
+
+    font-size: 32px;
+
+    box-shadow: 0 5px 20px rgba(255, 142, 174, 0.12);
+}
+
+.small-text {
+    color: var(--dark-pink);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+    text-transform: lowercase;
+
+    margin-bottom: 15px;
+}
+
+h1, h2 {
+    color: #805464;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+h1 {
+    font-size: 27px;
+}
+
+h2 {
+    font-size: 23px;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: #a17c8b;
+
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   7. DEVAM ET BUTONLARI
+===================================== */
+
+.continue-btn {
+    display: inline-block;
+
+    border: none;
+    outline: none;
+
+    background: linear-gradient(
+        135deg,
+        #ff9db8,
+        #ed779b
+    );
+
+    color: white;
+
+    padding: 14px 30px;
+
+    border-radius: 50px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    margin-top: 25px;
+
+    box-shadow: 0 7px 20px rgba(237, 119, 155, 0.25);
+
+    transition: 0.3s ease;
+}
+
+.continue-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(237, 119, 155, 0.35);
+}
+
+.continue-btn:active {
+    transform: scale(0.96);
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =====================================
+   8. KALP YAKALAMA OYUNU
+===================================== */
+
+.game-area {
+    background: #fff6f9;
+
+    border: 1px solid #ffe0e9;
+
+    border-radius: 20px;
+
+    padding: 15px;
+
+    margin-top: 20px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+
+    color: #bd8297;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+.heart-playground {
+    position: relative;
+
+    height: 180px;
+
+    background: #fff;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+}
+
+.game-heart {
+    position: absolute;
+
+    font-size: 30px;
+
+    color: #ff82a5;
+
+    cursor: pointer;
+
+    border: none;
+    background: none;
+
+    transition: transform 0.2s;
+}
+
+.game-heart:hover {
+    transform: scale(1.3);
+}
+
+
+/* =====================================
+   9. SORU SEÇENEKLERİ
+===================================== */
+
+.answer-options {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.answer-btn {
+    width: 100%;
+
+    background: #fff5f8;
+
+    border: 1px solid #f9d4df;
+
+    color: #a66c80;
+
+    padding: 13px;
+
+    border-radius: 14px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.answer-btn:hover {
+    background: #ffe3ec;
+    transform: translateY(-2px);
+}
+
+.answer-btn.selected {
+    background: #ffb3c8;
+    color: white;
+    border-color: #ffb3c8;
+}
+
+.answer-message {
+    color: #e47798;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    margin-top: 18px;
+}
+
+
+/* =====================================
+   10. KALP BULMACASI
+===================================== */
+
+.puzzle-area {
+    display: grid;
+
+    grid-template-columns: repeat(2, 90px);
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 30px auto;
+}
+
+.puzzle-piece {
+    width: 90px;
+    height: 90px;
+
+    background: #fff0f5;
+
+    border: 2px solid #ffd2df;
+
+    border-radius: 18px;
+
+    color: #ed779b;
+
+    font-size: 35px;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.puzzle-piece:hover {
+    transform: scale(1.05);
+    background: #ffe2eb;
+}
+
+.puzzle-piece.correct {
+    background: #ffc4d5;
+    border-color: #ff9fba;
+}
+
+
+/* =====================================
+   11. MEKTUP ZARFI
+===================================== */
+
+.letter-container {
+    display: flex;
+    justify-content: center;
+
+    margin: 30px auto;
+
+    cursor: pointer;
+}
+
+.letter-envelope {
+    width: 190px;
+    height: 125px;
+
+    background: #ffcfdd;
+
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: #c96e8c;
+
+    box-shadow: 0 8px 20px rgba(207, 119, 150, 0.15);
+
+    transition: 0.3s;
+}
+
+.letter-envelope:hover {
+    transform: translateY(-5px) rotate(-2deg);
+}
+
+.letter-envelope span {
+    font-size: 32px;
+}
+
+.letter-envelope p {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.letter-content {
+    background: #fff9f3;
+
+    border: 1px solid #f5d9d0;
+
+    border-radius: 15px;
+
+    padding: 25px 15px;
+
+    margin-top: 20px;
+
+    color: #a27677;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    animation: letterOpen 0.6s ease;
+}
+
+@keyframes letterOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   12. FİNAL SAYFASI
+===================================== */
+
+.final-content {
+    padding: 10px 0;
+}
+
+.final-hearts {
+    font-size: 35px;
+
+    color: #ff8eae;
+
+    letter-spacing: 8px;
+
+    margin-bottom: 20px;
+
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+.final-message {
+    color: #e17d9d;
+
+    font-weight: 600;
+
+    margin-top: 25px;
+}
+
+.final-question {
+    color: #e96b91;
+
+    font-size: 29px;
+
+    margin-top: 25px;
+}
+
+.final-buttons {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-top: 30px;
+}
+
+.yes-btn, .think-btn {
+    border: none;
+
+    padding: 15px;
+
+    border-radius: 50px;
+
+    font-family: inherit;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.yes-btn {
+    background: linear-gradient(135deg, #ff91b0, #e96b91);
+    color: white;
+
+    box-shadow: 0 7px 20px rgba(233, 107, 145, 0.25);
+}
+
+.think-btn {
+    background: #fff0f5;
+    color: #bc8195;
+
+    border: 1px solid #f6d4df;
+}
+
+.yes-btn:hover, .think-btn:hover {
+    transform: translateY(-3px);
+}
+
+#finalResponse {
+    color: #e47798;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   13. TELEFON UYUMLULUĞU
+===================================== */
+
+@media (max-width: 480px) {
+
+    .main-container {
+        padding: 65px 15px 25px;
+    }
+
+    .page {
+        padding: 35px 20px;
+        border-radius: 24px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .final-question {
+        font-size: 26px;
+    }
+
+    .puzzle-area {
+        grid-template-columns: repeat(2, 80px);
+    }
+
+    .puzzle-piece {
+        width: 80px;
+        height: 80px;
+    }
+
+}

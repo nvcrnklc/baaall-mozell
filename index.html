@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>biraz sana özel</title>
+
+    <!-- CSS dosyamızı bağlıyoruz -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Yazı tipi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Arka plandaki hareketli kalpler -->
+    <div class="hearts-background" id="heartsBackground"></div>
+
+    <!-- Ana site alanı -->
+    <main class="main-container">
+
+        <!-- Sayfa göstergesi -->
+        <div class="page-indicator">
+            <span id="pageNumber">01</span>
+            <span class="indicator-line"></span>
+            <span>06</span>
+        </div>
+
+
+        <!-- 1. SAYFA: GİRİŞ -->
+        <section class="page active" id="page1">
+
+            <div class="content">
+
+                <div class="cute-icon">♡</div>
+
+                <p class="small-text">sadece sana özel</p>
+
+                <h1 class="typing-text"
+                    data-text="ya sana bi şey hazırladım...">
+                </h1>
+
+                <p class="description typing-text"
+                   data-text="ama dalga geçmek yok tamam mı? biraz uğraştım">
+                </p>
+
+                <button class="continue-btn" onclick="nextPage()">
+                    hadi başlayalım ♡
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- 2. SAYFA: KALP YAKALAMA -->
+        <section class="page" id="page2">
+
+            <div class="content">
+
+                <div class="cute-icon">♡</div>
+
+                <p class="small-text">küçük bir görev</p>
+
+                <h2 class="typing-text"
+                    data-text="önce bi şey yapmanı istiyorum">
+                </h2>
+
+                <p class="description typing-text"
+                   data-text="ekrandaki 5 kalbi de yakalayabilir misin bakalım">
+                </p>
+
+                <!-- Oyun alanı -->
+                <div class="game-area" id="heartGame">
+
+                    <div class="game-info">
+                        <span>yakalanan kalpler</span>
+                        <span id="heartScore">0 / 5</span>
+                    </div>
+
+                    <div class="heart-playground" id="heartPlayground">
+                        <!-- Kalpler JavaScript ile oluşturulacak -->
+                    </div>
+
+                </div>
+
+                <button class="continue-btn hidden" id="gameContinue"
+                    onclick="nextPage()">
+                    güzel iş çıkardın ♡
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- 3. SAYFA: SORU -->
+        <section class="page" id="page3">
+
+            <div class="content">
+
+                <div class="cute-icon">?</div>
+
+                <p class="small-text">bi soru sorcam</p>
+
+                <h2 class="typing-text"
+                    data-text="sence ben nasıl biriyim?">
+                </h2>
+
+                <p class="description typing-text"
+                   data-text="bakalım beni ne kadar tanımışsın">
+                </p>
+
+                <div class="answer-options">
+
+                    <button class="answer-btn" onclick="selectAnswer(this)">
+                        biraz utangaç
+                    </button>
+
+                    <button class="answer-btn" onclick="selectAnswer(this)">
+                        çok konuşkan
+                    </button>
+
+                    <button class="answer-btn" onclick="selectAnswer(this)">
+                        tatlı ama inatçı
+                    </button>
+
+                    <button class="answer-btn" onclick="selectAnswer(this)">
+                        hepsi olabilir
+                    </button>
+
+                </div>
+
+                <p class="answer-message" id="answerMessage"></p>
+
+                <button class="continue-btn hidden" id="questionContinue"
+                    onclick="nextPage()">
+                    devam et ♡
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- 4. SAYFA: KALP BULMACASI -->
+        <section class="page" id="page4">
+
+            <div class="content">
+
+                <div class="cute-icon">♥</div>
+
+                <p class="small-text">son bi oyun daha</p>
+
+                <h2 class="typing-text"
+                    data-text="şu kalbi tamamlayabilir misin?">
+                </h2>
+
+                <p class="description typing-text"
+                   data-text="parçaları doğru sıraya koyman gerekiyor">
+                </p>
+
+                <div class="puzzle-area" id="puzzleArea">
+
+                    <button class="puzzle-piece" onclick="movePiece(this)">♡</button>
+                    <button class="puzzle-piece" onclick="movePiece(this)">♥</button>
+                    <button class="puzzle-piece" onclick="movePiece(this)">♡</button>
+                    <button class="puzzle-piece" onclick="movePiece(this)">♥</button>
+
+                </div>
+
+                <p id="puzzleMessage" class="answer-message"></p>
+
+                <button class="continue-btn hidden" id="puzzleContinue"
+                    onclick="nextPage()">
+                    başardın ♡
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- 5. SAYFA: MEKTUP -->
+        <section class="page" id="page5">
+
+            <div class="content">
+
+                <div class="cute-icon">✉</div>
+
+                <p class="small-text">bu biraz daha farklı</p>
+
+                <h2 class="typing-text"
+                    data-text="sana bi şey söylemek istiyorum">
+                </h2>
+
+                <p class="description typing-text"
+                   data-text="normalde yüzüne karşı söylemeye utanabilirim">
+                </p>
+
+                <!-- Mektup zarfı -->
+                <div class="letter-container" id="letterContainer"
+                     onclick="openLetter()">
+
+                    <div class="letter-envelope">
+                        <span>♡</span>
+                        <p>senin için</p>
+                    </div>
+
+                </div>
+
+                <!-- Mektup içeriği -->
+                <div class="letter-content hidden" id="letterContent">
+
+                    <p>
+                        MEKTUP YERİ
+                    </p>
+
+                </div>
+
+                <button class="continue-btn hidden" id="letterContinue"
+                    onclick="nextPage()">
+                    son bi şey kaldı...
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- 6. SAYFA: ÇIKMA TEKLİFİ -->
+        <section class="page" id="page6">
+
+            <div class="content final-content">
+
+                <div class="final-hearts">♡ ♥ ♡</div>
+
+                <p class="small-text">ve geldik buraya</p>
+
+                <h2 class="typing-text"
+                    data-text="aslında sana söylemek istediğim bi şey var...">
+                </h2>
+
+                <p class="description typing-text"
+                   data-text="seninle konuşmak, vakit geçirmek ve seni tanımak bana gerçekten çok iyi geliyor.">
+                </p>
+
+                <p class="final-message typing-text"
+                   data-text="artık sana sadece flörtüm demek istemiyorum...">
+                </p>
+
+                <h1 class="final-question typing-text"
+                    data-text="benimle çıkar mısın?">
+                </h1>
+
+                <div class="final-buttons">
+
+                    <button class="yes-btn" onclick="sayYes()">
+                        evet ♡
+                    </button>
+
+                    <button class="think-btn" onclick="sayThink()">
+                        biraz düşüneyim
+                    </button>
+
+                </div>
+
+                <p id="finalResponse"></p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- JavaScript dosyamız -->
+    <script src="script.js"></script>
+
+</body>
+</html>
